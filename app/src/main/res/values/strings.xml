@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">NornsAI</string>
-    <string name="web_notification_channel_name">NornsAI notifications</string>
-    <string name="web_notification_channel_description">Notifications sent by NornsAI</string>
+    <string name="app_name">MyFi Financial</string>
+    <string name="web_notification_channel_name">Financial notifications</string>
+    <string name="web_notification_channel_description">Notifications sent by Financial</string>
 </resources>
