@@ -20,6 +20,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.SystemClock
 import android.provider.MediaStore
+import android.view.WindowManager
 import android.webkit.URLUtil
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -51,6 +52,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
@@ -111,6 +113,7 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.norns.pwa2app.R
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.animation.doOnEnd
@@ -168,6 +171,7 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = transparentSystemBarStyle(),
             navigationBarStyle = transparentSystemBarStyle()
         )
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
         }
@@ -862,6 +866,7 @@ private fun PwaBrowserScreen(
                             else -> statusBarHeight
                         }
                     )
+                    .imePadding()
                     .fillMaxSize(),
                 factory = { context ->
                     val session = createAppGeckoSession(
